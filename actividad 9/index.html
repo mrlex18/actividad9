@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarea - Alejandro Morales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #020b1a 0%, #000 100%);
+      color: #00eaff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* ===== MENÚ ===== */
+    .menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 2px solid #00eaff;
+      box-shadow: 0 0 15px #00eaff;
+      padding: 15px;
+      font-family: 'Orbitron', sans-serif;
+      z-index: 1000;
+    }
+
+    .menu a {
+      color: #00eaff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #00eaff;
+    }
+
+    /* ===== LOGIN ===== */
+    .login-box {
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #00eaff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px #00eaff;
+      width: 90%;
+      max-width: 320px;
+      margin: auto;
+      margin-top: 120px;
+    }
+
+    .login-box h2 {
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 25px;
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      background: transparent;
+      border: 2px solid #00eaff;
+      border-radius: 10px;
+      color: #00eaff;
+      text-align: center;
+      outline: none;
+    }
+
+    .login-box button {
+      background: #00eaff;
+      color: #000814;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #00b8d4;
+      transform: scale(1.05);
+    }
+
+    .oculto {display:none;}
+
+    /* ===== SECCIONES ===== */
+    section {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #00eaff;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #00eaff;
+      text-align: center;
+      padding: 30px;
+      width: 95%;
+      max-width: 450px;
+      margin: auto;
+      margin-top: 140px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    section.active {
+      display: flex;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    video, img {
+      width: 90%;
+      max-width: 380px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px #00eaff;
+    }
+
+    /* ===== CALCULADORA ===== */
+    #display {
+      width: 320px;
+      text-align: right;
+      font-size: 2em;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 10px 15px;
+      color: #00eaff;
+      box-shadow: 0 0 10px #00eaff inset;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .calc-container {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      grid-auto-rows: 70px;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .calc-btn {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.3em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 0 8px rgba(0, 234, 255, 0.2);
+    }
+
+    .num { background: #333; color: white; }
+    .op { background: #ffb703; color: black; }
+    .func { background: #a0a0a0; color: black; }
+
+    .calc-btn:hover {transform: scale(1.05);}
+
+    textarea {
+      width: 85%;
+      height: 120px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 2px solid #00eaff;
+      background: rgba(255,255,255,0.05);
+      color: #00eaff;
+      padding: 10px;
+      resize: none;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      color: #00bcd4;
+      margin: 40px 0 20px 0;
+      text-shadow: 0 0 5px #00eaff;
+      font-size: 0.9em;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(-20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    @media (max-width:600px) {
+      #display {width:250px; font-size:1.5em;}
+      .calc-container {grid-template-columns:repeat(4,60px); grid-auto-rows:60px;}
+      .calc-btn {width:60px; height:60px; font-size:1.1em;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login" class="login-box">
+    <h2>Acceso</h2>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="clave" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div id="contenido" class="oculto">
+    <div class="menu">
+      <a href="#" onclick="mostrar('inicio')">Inicio</a>
+      <a href="#" onclick="mostrar('calculadora')">Calculadora</a>
+      <a href="#" onclick="mostrar('info')">Explicación</a>
+      <a href="#" onclick="cerrarSesion()">Salir</a>
+    </div>
+
+    <!-- 🔹 SECCIÓN INICIO -->
+    <section id="inicio" class="active">
+      <h2>Tarea - Alejandro Morales</h2>
+      <p>Proyecto de Programación II — Calculadora Futurista</p>
+
+      <!-- Video -->
+      <video controls autoplay loop muted>
+        <source src="vid/messi.mp4" type="video/mp4">
+      </video>
+
+      <!-- Imagen principal -->
+      <img src="img/portada.jpg" alt="Imagen principal">
+    </section>
+
+    <!-- 🔹 CALCULADORA -->
+    <section id="calculadora">
+      <h2>Calculadora Futurista</h2>
+      <div id="display">0</div>
+      <div class="calc-container">
+        <button class="calc-btn func" onclick="clearDisplay()">C</button>
+        <button class="calc-btn func" onclick="toggleSign()">±</button>
+        <button class="calc-btn func" onclick="percent()">%</button>
+        <button class="calc-btn op" onclick="appendOp('/')">÷</button>
+
+        <button class="calc-btn num" onclick="appendNum('7')">7</button>
+        <button class="calc-btn num" onclick="appendNum('8')">8</button>
+        <button class="calc-btn num" onclick="appendNum('9')">9</button>
+        <button class="calc-btn op" onclick="appendOp('*')">×</button>
+
+        <button class="calc-btn num" onclick="appendNum('4')">4</button>
+        <button class="calc-btn num" onclick="appendNum('5')">5</button>
+        <button class="calc-btn num" onclick="appendNum('6')">6</button>
+        <button class="calc-btn op" onclick="appendOp('-')">−</button>
+
+        <button class="calc-btn num" onclick="appendNum('1')">1</button>
+        <button class="calc-btn num" onclick="appendNum('2')">2</button>
+        <button class="calc-btn num" onclick="appendNum('3')">3</button>
+        <button class="calc-btn op" onclick="appendOp('+')">+</button>
+
+        <button class="calc-btn num" style="grid-column: span 2;" onclick="appendNum('0')">0</button>
+        <button class="calc-btn num" onclick="appendNum('.')">.</button>
+        <button class="calc-btn op" onclick="calculate()">=</button>
+      </div>
+    </section>
+
+    <!-- 🔹 SECCIÓN EXPLICACIÓN -->
+    <section id="info">
+      <h2>Explicación del Código</h2>
+      <p>Esta página incluye:</p>
+      <textarea readonly>
+- Login con if (usuario: alumno, contraseña: 2025)
+- Dos estructuras: if y switch
+- Objetos visuales: botones, inputs, textarea, imagen, video
+- Cálculos dinámicos con teclado y botones
+- Interfaz futurista adaptable (responsive)
+      </textarea>
+
+      <!-- Imagen secundaria -->
+      <img src="img/calculadora.jpg" alt="Calculadora futurista">
+    </section>
+
+    <footer>© 2025 | Tarea - Alejandro Morales | Ingeniería en Sistemas</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
